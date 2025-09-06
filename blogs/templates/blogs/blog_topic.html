@@ -1,0 +1,16 @@
+{% extends 'blogs/base.html' %}
+
+{% block content%}
+
+<ul>
+{% for blog in blog%}
+  <li>
+    <a href="{% url 'blogs:blog_post' blog.id %}">{{blog.title}}</a>
+  </li>
+ {% empty%}
+ <p> No blog topics yet </p>
+ {% endfor %}
+</ul>
+
+<a href="{% url 'blogs:new_blog' %}"> Add a new blog </a>
+{% endblock content%}
